@@ -36,7 +36,7 @@ class ArchiveContractTests(unittest.TestCase):
         from build_projects import APP_JS_FILE, CSS_FILE
 
         self.assertEqual(len(re.findall(r"<style\b", self.html)), 0)
-        self.assertIn('<link rel="stylesheet" href="assets/css/style.css?v=image-zoom-2">', self.html)
+        self.assertIn('<link rel="stylesheet" href="assets/css/style.css?v=project-links-3">', self.html)
         self.assertIn('<script src="assets/js/app.js?v=image-zoom-2"></script>', self.html)
         self.assertEqual(CSS_FILE, CSS)
         self.assertEqual(APP_JS_FILE, APP_JS)
