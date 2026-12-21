@@ -1,0 +1,68 @@
+<article class="project-case" id="case-haejwo" data-project="haejwo">
+  <div class="case-copy">
+    <h2>해줘</h2>
+    <p class="project-lede">매달 초에 지난달 보고서를 작성한다면, 이번 달에도 같은 폴더를 열어 지난달 자료를 골라야 합니다. 해줘는 반복해서 쓰는 보고서에 양식과 자료를 가져올 곳을 미리 정해 두고, AI가 작성한 초안을 검토해 승인본을 전달하는 서비스입니다.</p>
+    <h3>프로젝트 정보</h3>
+    <dl class="project-facts">
+      <div><dt>프로젝트</dt><dd>칼퇴추진위원회 팀 프로젝트</dd></div>
+      <div><dt>담당</dt><dd>회원용 웹 앱 프런트엔드 전담 및 백엔드 개발</dd></div>
+      <div><dt>기술</dt><dd>Next.js, React, TypeScript, Python, FastAPI, Celery, PostgreSQL, Redis</dd></div>
+      <div><dt>결과물</dt><dd>주간보고서, 정기보고서, 회의록, 지출결의서 작성과 전달 서비스</dd></div>
+    </dl>
+    <h3>프로젝트 개요</h3>
+    <p>회의록은 녹음에서 결정 사항과 후속 업무를 찾는 일부터 시작합니다. 매달 제출하는 정기보고서라면 어느 기간의 자료를 어떤 기준으로 집계했는지도 알아야 합니다. 해줘에서는 보고서 양식에 따라 AI가 정리한 문장은 원문과 대조하고, 서버가 계산한 수치는 계산에 쓰인 자료와 규칙을 확인할 수 있습니다.</p>
+    <h3>사용자가 할 수 있는 일</h3>
+    <ul>
+      <li><strong>자료 준비</strong>　회의를 녹음하거나 업무 자료를 직접 입력합니다. 정기 보고는 미리 지정한 PC나 Google Drive 폴더에서 자료를 모을 수 있습니다.</li>
+      <li><strong>초안 작성과 검토</strong>　초안을 다듬고 회의에서 정한 후속 업무의 담당자와 기한을 확정합니다. 독립 검토가 필요한 보고서는 검토할 버전과 검토자를 지정합니다.</li>
+      <li><strong>승인본 전달</strong>　승인된 보고서를 PDF로 전달하고 수신자가 열어 봤는지 확인합니다. 후속 업무에 증빙이 필요하면 제출 여부도 살펴봅니다.</li>
+    </ul>
+    <section class="project-screens" id="haejwo-screens">
+      <h3>실제 화면</h3>
+      <p>회원 앱에 예시 데이터를 연결해 캡처했습니다.</p>
+      <div class="screen-gallery screen-gallery-two">
+        <figure class="screen-shot">
+          <img src="assets/projects/haejwo/desk.png" alt="해줘 업무 데스크 화면" loading="lazy" decoding="async">
+          <figcaption><strong>업무 데스크</strong><br>회사와 보고 양식을 선택합니다.</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="assets/projects/haejwo/scope.png" alt="해줘 입력 방식 선택 화면" loading="lazy" decoding="async">
+          <figcaption><strong>입력 방식 선택</strong><br>계산에 사용할 보고 기준일을 지정합니다.</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="assets/projects/haejwo/plans.png" alt="해줘 보고서 기본값 화면" loading="lazy" decoding="async">
+          <figcaption><strong>보고서 기본값</strong><br>기본 양식과 자료 입력 방식을 설정합니다.</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="assets/projects/haejwo/schedule.png" alt="해줘 회사 정기 일정 등록 화면" loading="lazy" decoding="async">
+          <figcaption><strong>회사 정기 일정 등록</strong><br>양식과 반복 주기, 시작 시각을 지정합니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <h3>제가 맡은 일</h3>
+    <p>서비스 운영자 콘솔을 제외한 회원용 웹 앱의 프런트엔드를 전담했습니다. 작성자가 자료를 모아 초안을 다듬는 화면부터 검토자가 보고서를 승인하고 수신자가 승인본을 열어 보는 화면까지 구현했습니다.</p>
+    <p>백엔드에서는 정기 보고 자료 수집과 양식별 계산, AI 초안 생성과 재검수를 맡았습니다. 그중 회사 정기 보고는 화면에서 지정한 폴더와 보고 기간이 예약 실행 때 어떤 자료를 가져오고 계산할지 결정해, 등록 화면과 서버의 수집 과정을 함께 작업했습니다.</p>
+    <h4>3월 1일에 실행하면 몇 월 보고서가 만들어질까?</h4>
+    <p>한국 시간으로 3월 1일 오전 9시라면 미국 로스앤젤레스는 아직 2월입니다. 두 곳에서 각각 지난달을 구하면 한국에서는 2월, 로스앤젤레스에서는 1월이 됩니다.</p>
+    <p>회사 월간 보고를 등록할 때 화면은 일정에 설정한 시간대를 기준으로 지난달을 표시했고, 서버는 한국 시간을 기준으로 보고월을 정했습니다. 월이 바뀌는 시점에는 화면에서 본 달과 서버가 자료를 모을 달이 달라질 수 있었습니다.</p>
+    <p>보고월을 따로 고르지 않았을 때는 화면과 서버 모두 한국 시간 기준으로 지난달을 사용하도록 맞췄습니다. 사용자가 직접 고른 보고월과 예약을 실행할 현지 시각은 그대로 두었습니다.</p>
+    <h4>담당자가 바뀌면 자료를 가져올 폴더는 어떻게 될까?</h4>
+    <p>회사에서 매달 같은 양식을 쓰더라도 담당자가 바뀌면 전임자의 PC에 있던 자료를 그대로 가져올 수는 없습니다. 회사의 보고 일정은 이어 가되, 새 담당자가 자신의 자료를 연결할 수 있어야 했습니다.</p>
+    <p>담당자가 바뀌어 기존 폴더 연결이 해제된 일정에서도 새 담당자가 본인의 폴더를 골라 양식의 각 항목에 필요한 자료를 지정할 수 있게 했습니다. 서버에서는 회사 업무에 사용하도록 지정된 PC인지 다시 확인합니다. 폴더를 저장한 뒤에도 일정은 중지 상태로 두어 자료를 연결하는 도중에 예약이 재개되지 않도록 했습니다.</p>
+    <h4>같은 파일을 두 번 연결해도 계산은 한 번만</h4>
+    <p>하나의 계산 항목에 여러 표 파일을 연결할 수 있게 하면서, 같은 내용의 파일이 두 번 들어오면 금액도 두 번 더해질 수 있었습니다. 그렇다고 중복된 자료의 연결을 지우면 어떤 자료를 어디에 사용했는지 확인하기 어려워집니다.</p>
+    <p>서버에서 각 파일의 접근 권한과 버전을 확인하고, 계산에 필요한 열과 중복 행을 처리하는 규칙을 검사했습니다. 파일 내용의 해시가 같으면 계산에는 한 번만 사용하고, 각 항목에 연결한 자료의 출처는 그대로 남겼습니다.</p>
+    <h3>확인한 결과와 배운 점</h3>
+    <p>보고월과 담당자 변경 화면을 수정한 뒤 회원 앱의 타입 검사와 기존 테스트 364건이 통과했습니다. 이때 외부 폴더에 연결해 예약 시각에 자료가 수집되는 과정까지 확인하지는 못했습니다.</p>
+    <p>정기 보고 등록 화면에는 실행 날짜와 보고월이 나란히 있습니다. 처음에는 둘 다 날짜를 고르는 항목으로 보였지만, 하나는 서버가 언제 일을 시작할지 정하고 다른 하나는 어느 자료를 계산에 넣을지 정합니다. 월이 바뀌는 시점을 예로 들어 보니 같은 화면에서 두 날짜에 서로 다른 시간대 기준이 필요한 이유가 분명해졌습니다.</p>
+    <nav class="project-resources" aria-label="해줘 자료">
+      <span>더 살펴보기</span>
+      <a href="#post/haejwo-ai-skills">AI Skill을 활용한 화면 개선과 응답 경합 처리 ↗</a>
+      <a href="https://github.com/clockout-tf/haejwo-docs/blob/main/산출물/haejwo-fullstack.md" target="_blank" rel="noopener noreferrer">풀스택 산출물 ↗</a>
+      <a href="https://github.com/clockout-tf/haejwo-fe/pull/188" target="_blank" rel="noopener noreferrer">정기 보고 등록 화면 ↗</a>
+      <a href="https://github.com/clockout-tf/haejwo-be/pull/359" target="_blank" rel="noopener noreferrer">예약과 자동 수집 ↗</a>
+      <a href="https://github.com/clockout-tf/haejwo-fe/pull/242" target="_blank" rel="noopener noreferrer">보고월과 담당자 변경 ↗</a>
+      <a href="https://github.com/clockout-tf/haejwo-be/pull/310" target="_blank" rel="noopener noreferrer">여러 파일의 중복 계산 방지 ↗</a>
+    </nav>
+  </div>
+</article>

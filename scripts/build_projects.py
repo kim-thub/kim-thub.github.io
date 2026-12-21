@@ -15,6 +15,7 @@ HTML_FILE = ROOT / "index.html"
 CSS_FILE = ROOT / "assets" / "css" / "style.css"
 APP_JS_FILE = ROOT / "assets" / "js" / "app.js"
 PROJECT_BLURBS = {
+    "haejwo": "회의 녹음과 업무 자료로 보고서 작성부터 승인본 전달까지",
     "ticketflow": "FIFO 대기열과 좌석 선점을 검증한 티켓 예매 시스템",
     "spot-radar": "상권 지표를 비교해 조사 후보 선별",
     "starter-kit": "LLM·RAG 개발 기반을 한곳에",
@@ -24,6 +25,7 @@ PROJECT_BLURBS = {
     "job-process-automation": "채용 메일을 지원 기록으로 연결",
 }
 PROJECT_INDEX = [
+    ("haejwo", "해줘", "팀 프로젝트 · 2026.12", PROJECT_BLURBS["haejwo"]),
     ("ticketflow", "TicketFlow", "개인 프로젝트 · 2026.11", PROJECT_BLURBS["ticketflow"]),
     ("starter-kit", "AI Starter Kit", "팀 프로젝트 · 2026.10–11", PROJECT_BLURBS["starter-kit"]),
     ("spot-radar", "SPOT RADAR", "팀 프로젝트 · 2026.09–10", PROJECT_BLURBS["spot-radar"]),

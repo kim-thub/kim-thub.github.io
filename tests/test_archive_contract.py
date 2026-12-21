@@ -82,7 +82,7 @@ class ArchiveContractTests(unittest.TestCase):
 
     def test_existing_project_and_post_counts_are_preserved(self):
         project_templates = re.findall(r'<template id="tpl-[^"]+">', self.html)
-        self.assertEqual(len(project_templates), 7)
+        self.assertEqual(len(project_templates), 8)
         match = re.search(
             r'<script id="blog-posts-data" type="application/json">(.*?)</script>',
             self.html,
