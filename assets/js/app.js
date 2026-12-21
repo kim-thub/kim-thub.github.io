@@ -310,14 +310,66 @@ let projectTocObserver=null;
   target.focus({preventScroll:true});
  });
  function current(){return(location.hash||'#home').slice(1)}
+ const viewer=document.createElement('dialog');
+ viewer.className='shot-viewer';
+ viewer.setAttribute('aria-labelledby','shot-title');
+ viewer.innerHTML=`
+  <div class="shot-bar">
+   <strong id="shot-title"></strong>
+   <button type="button" data-size>원본 크기</button>
+   <button type="button" data-close autofocus>닫기</button>
+  </div>
+  <div class="shot-scroll" tabindex="0" role="region" aria-label="확대 이미지">
+   <img alt="">
+  </div>`;
+ document.body.append(viewer);
+ const shot=viewer.querySelector('img');
+ const viewport=viewer.querySelector('.shot-scroll');
+ const sizeButton=viewer.querySelector('[data-size]');
+ function setOriginal(original){
+  viewer.classList.toggle('original',original);
+  sizeButton.textContent=original?'화면 맞춤':'원본 크기';
+  viewport.scrollTo(0,0);
+ }
+ function toggleSize(){setOriginal(!viewer.classList.contains('original'))}
+ sizeButton.onclick=toggleSize;
+ shot.onclick=toggleSize;
+ viewer.querySelector('[data-close]').onclick=()=>viewer.close();
+ viewer.addEventListener('click',event=>{
+  if(event.target===viewer||event.target===viewport)viewer.close();
+ });
+ function enableScreenshotZoom(){
+  for(const image of activeProject.querySelectorAll('figure img')){
+   let link=image.closest('a');
+   if(!link){
+    link=document.createElement('a');
+    link.href=image.src;
+    image.replaceWith(link);
+    link.append(image);
+   }
+   link.classList.add('shot-open');
+   link.setAttribute('aria-haspopup','dialog');
+   link.setAttribute('aria-label',image.alt+' 확대 보기');
+   link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    viewer.querySelector('strong').textContent=image.closest('figure').querySelector('figcaption strong')?.textContent||image.alt;
+    shot.alt=image.alt;
+    shot.src=link.href;
+    viewer.showModal();
+    setOriginal(window.matchMedia('(max-width: 700px)').matches);
+   });
+  }
+ }
  function render(){
+  if(viewer.open)viewer.close();
   const route=current();
   const routeChanged=lastRenderedRoute!==null&&lastRenderedRoute!==route;
   const animateRoute=routeChanged&&!reducedMotionPreference.matches;
   if(route.startsWith('project/')){
    const slug=decodeURIComponent(route.slice(8)),template=projectTemplates[slug];
    if(!template){location.hash='#projects';return}
-   activeProject.replaceChildren(template.content.cloneNode(true));const projectSourceTitle=activeProject.querySelector('.case-copy h2');const projectHeading=document.querySelector('[data-project-title]');if(projectSourceTitle&&projectHeading){projectHeading.textContent=projectSourceTitle.textContent.trim();projectSourceTitle.remove();}enhanceResponsiveTables(activeProject);enhanceCodeFrames(activeProject);enhanceRelatedPostLinks(activeProject);show('detail',animateRoute);
+   activeProject.replaceChildren(template.content.cloneNode(true));const projectSourceTitle=activeProject.querySelector('.case-copy h2');const projectHeading=document.querySelector('[data-project-title]');if(projectSourceTitle&&projectHeading){projectHeading.textContent=projectSourceTitle.textContent.trim();projectSourceTitle.remove();}enableScreenshotZoom();enhanceResponsiveTables(activeProject);enhanceCodeFrames(activeProject);enhanceRelatedPostLinks(activeProject);show('detail',animateRoute);
   }else if(route.startsWith('post/')){
    const slug=decodeURIComponent(route.slice(5)),post=posts.find(p=>p.slug===slug);
    if(!post){location.hash='#blog';return}
