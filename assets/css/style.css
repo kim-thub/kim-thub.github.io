@@ -1418,8 +1418,13 @@ body[data-archive-art-played="true"] .maker-world{
  #case-ticketflow #ticketflow-system .overview-map .map-note{margin-top:8px;font-size:10px;line-height:1.5}
 }
 
-/* Project screenshot viewer */
-#active-project .shot-open{position:relative;cursor:zoom-in}
+#active-project .project-resources{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+#active-project .project-resources>a{display:block;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#active-post .shot-open{display:block;text-decoration:none}
+#active-post .shot-open img{cursor:zoom-in}
+
+/* Project and blog image viewer */
+#active-post .shot-open,#active-project .shot-open{position:relative;cursor:zoom-in}
 .shot-open::after{content:"＋";position:absolute;right:6px;bottom:6px;width:28px;height:28px;text-align:center;font:700 20px/28px sans-serif;border-radius:50%;background:#192334dd;color:white;pointer-events:none}
 .shot-open:focus-visible,.shot-viewer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 html:has(.shot-viewer[open]){overflow:hidden}

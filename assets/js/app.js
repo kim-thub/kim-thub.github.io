@@ -338,8 +338,8 @@ let projectTocObserver=null;
  viewer.addEventListener('click',event=>{
   if(event.target===viewer||event.target===viewport)viewer.close();
  });
- function enableScreenshotZoom(){
-  for(const image of activeProject.querySelectorAll('figure img')){
+ function enableScreenshotZoom(root){
+  for(const image of root.querySelectorAll('img')){
    let link=image.closest('a');
    if(!link){
     link=document.createElement('a');
@@ -353,7 +353,7 @@ let projectTocObserver=null;
    link.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    viewer.querySelector('strong').textContent=image.closest('figure').querySelector('figcaption strong')?.textContent||image.alt;
+    viewer.querySelector('strong').textContent=image.closest('figure')?.querySelector('figcaption strong')?.textContent||image.alt;
     shot.alt=image.alt;
     shot.src=link.href;
     viewer.showModal();
@@ -369,14 +369,14 @@ let projectTocObserver=null;
   if(route.startsWith('project/')){
    const slug=decodeURIComponent(route.slice(8)),template=projectTemplates[slug];
    if(!template){location.hash='#projects';return}
-   activeProject.replaceChildren(template.content.cloneNode(true));const projectSourceTitle=activeProject.querySelector('.case-copy h2');const projectHeading=document.querySelector('[data-project-title]');if(projectSourceTitle&&projectHeading){projectHeading.textContent=projectSourceTitle.textContent.trim();projectSourceTitle.remove();}enableScreenshotZoom();enhanceResponsiveTables(activeProject);enhanceCodeFrames(activeProject);enhanceRelatedPostLinks(activeProject);show('detail',animateRoute);
+   activeProject.replaceChildren(template.content.cloneNode(true));const projectSourceTitle=activeProject.querySelector('.case-copy h2');const projectHeading=document.querySelector('[data-project-title]');if(projectSourceTitle&&projectHeading){projectHeading.textContent=projectSourceTitle.textContent.trim();projectSourceTitle.remove();}enableScreenshotZoom(activeProject);enhanceResponsiveTables(activeProject);enhanceCodeFrames(activeProject);enhanceRelatedPostLinks(activeProject);show('detail',animateRoute);
   }else if(route.startsWith('post/')){
    const slug=decodeURIComponent(route.slice(5)),post=posts.find(p=>p.slug===slug);
    if(!post){location.hash='#blog';return}
    const template=postTemplates[slug];
    if(template)activePost.replaceChildren(template.content.cloneNode(true));
    else activePost.innerHTML='<article class="blog-body markdown-body">'+markdownToHtml(post.markdown||'',post.codeBlocks||[])+'</article>';
-   const postHeading=activePost.querySelector('.blog-body h1,.markdown-body h1');const postTitle=postHeading?.textContent.trim()||post.title||'FIELD NOTE';if(postHeading)postHeading.remove();const readerHead=document.createElement('header');readerHead.className='diary-reader-head';const eyebrow=document.createElement('small');eyebrow.textContent='FIELD NOTE / ARCHIVE';const visibleTitle=document.createElement('h1');visibleTitle.setAttribute('data-post-title','');visibleTitle.textContent=postTitle;visibleTitle.tabIndex=-1;readerHead.append(eyebrow,visibleTitle);activePost.prepend(readerHead);enhanceResponsiveTables(activePost);enhanceCodeFrames(activePost);show('post-detail',animateRoute);
+   const postHeading=activePost.querySelector('.blog-body h1,.markdown-body h1');const postTitle=postHeading?.textContent.trim()||post.title||'FIELD NOTE';if(postHeading)postHeading.remove();const readerHead=document.createElement('header');readerHead.className='diary-reader-head';const eyebrow=document.createElement('small');eyebrow.textContent='FIELD NOTE / ARCHIVE';const visibleTitle=document.createElement('h1');visibleTitle.setAttribute('data-post-title','');visibleTitle.textContent=postTitle;visibleTitle.tabIndex=-1;readerHead.append(eyebrow,visibleTitle);activePost.prepend(readerHead);enableScreenshotZoom(activePost);enhanceResponsiveTables(activePost);enhanceCodeFrames(activePost);show('post-detail',animateRoute);
   }else if(pageNames.includes(route)){
    show(route,animateRoute);
   }else{location.hash='#home';return}
